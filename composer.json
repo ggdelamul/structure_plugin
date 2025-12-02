@@ -1,0 +1,23 @@
+{
+  "name": "monvendor/nomplugin",
+  "description": "Plugin WordPress NomPlugin — exemple avec PSR-4",
+  "type": "wordpress-plugin",
+  "license": "GPL-2.0-or-later",
+  "autoload": {
+    "psr-4": {
+      "NomPlugin\\": "src/NomPlugin/"
+    }
+  },
+  "require": {
+    "php": ">=7.4"
+  },
+  "require-dev": {
+    "phpdocumentor/phpdocumentor": "^3.0"
+  },
+  "scripts": {
+    "post-autoload-dump": [
+      "@php -r \"if (file_exists('vendor/autoload.php')){echo 'Autoload ready\\n';}\""
+    ],
+    "docs": "phpdoc -d src -t docs"
+  }
+}
