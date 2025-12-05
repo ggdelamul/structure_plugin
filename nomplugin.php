@@ -19,6 +19,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 define( 'NOMPLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'NOMPLUGIN_FILE', __FILE__ );
 
+//definir le slug de la page principale du plugin 
+define('MAINSLUG', 'main');
+
 // Chargement de l'autoloader généré par Composer, s'il existe.
 if ( file_exists( __DIR__ . '/vendor/autoload.php' ) ) {
     require_once __DIR__ . '/vendor/autoload.php';
@@ -38,6 +41,7 @@ register_uninstall_hook( __FILE__, [\NomPlugin\Main::class, 'uninstall'] );
 add_action( 'plugins_loaded', [ $plugin, 'init' ] );
 
 
-
+error_log(NOMPLUGIN_DIR);
+error_log(NOMPLUGIN_FILE);
 
 

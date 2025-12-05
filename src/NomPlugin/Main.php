@@ -1,6 +1,8 @@
 <?php
 namespace NomPlugin;
 
+use NomPlugin\Admin\PageContainer;
+
 /**
  * Classe principale du plugin NomPlugin.
  */
@@ -29,5 +31,8 @@ class Main
 
     public function init() {
         error_log('NomPlugin : méthode init appelée ici vont démarrer les fonctionnalités du plugin');
+        $pageContainer = new PageContainer();
+        $pageContainer->initializePages();
+        
     }
 }
