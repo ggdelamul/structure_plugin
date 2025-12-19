@@ -17,16 +17,25 @@ class Main
         //error_log('NomPlugin : constructeur exécuté (autoload OK)');
     }
     public static function activate() {
-        // Code à exécuter lors de l'activation du plugin
-        //error_log('NomPlugin : plugin activé');
+    // Log pour debug
+    error_log('NomPlugin : plugin activé');
+    if ( get_option( 'plugin_active' ) === false ) {
+        add_option(
+            'plugin_active', 
+            true,            
+            'option pour dtéterminer l\'activation du plugin',              
+            false            
+        );
     }
+}
+
     public static function deactivate() {
-        // Code à exécuter lors de la désactivation du plugin
-        //error_log('NomPlugin : plugin désactivé');
+        error_log('NomPlugin : plugin désactivé');
+        update_option('plugin_active', false);
     }
     public static function uninstall() {
         // Code à exécuter lors de la désinstallation du plugin
-        //error_log('NomPlugin : plugin désinstallé');
+        error_log('NomPlugin : plugin désinstallé');
     }
 
     public function init() {
