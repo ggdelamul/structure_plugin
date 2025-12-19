@@ -2,7 +2,7 @@
 namespace NomPlugin;
 
 use NomPlugin\Admin\PageContainer;
-
+use NomPlugin\Core\Bdd\Schema;
 /**
  * Classe principale du plugin NomPlugin.
  */
@@ -19,15 +19,20 @@ class Main
     public static function activate() {
     // Log pour debug
     error_log('NomPlugin : plugin activé');
+
+    //mep de l'option
     if ( get_option( 'plugin_active' ) === false ) {
-        add_option(
+            add_option(
             'plugin_active', 
             true,            
             'option pour dtéterminer l\'activation du plugin',              
             false            
-        );
+            );
+        }
+
+    //création de la bdd 
+    Schema::get_instance();
     }
-}
 
     public static function deactivate() {
         error_log('NomPlugin : plugin désactivé');
